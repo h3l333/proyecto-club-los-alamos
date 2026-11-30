@@ -4,11 +4,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: ClubController
- *
  * Responsabilidades:
  * 1. Ejecuta el menú principal y dispara cada caso de uso.
  * 2. Pide los datos a la vista y le delega a Club la lógica del negocio.
@@ -26,7 +21,6 @@ import java.time.LocalDate;
  * - Socio, Recurso: ClubController los recibe de Club para que la vista los
  *	muestre.
  * - Categoria: ClubController traduce la opción elegida a una categoría.
- * ============================================================================
  */
 public class ClubController {
 	private final Club modelo;
@@ -238,19 +232,11 @@ public class ClubController {
 		while (true) {
 			switch (vista.mostrarMenuMedioPago()) {
 				case 1:
-					String bancoCredito = vista.pedirTexto("Banco emisor: ");
-					int cuotas = vista.pedirEntero("Cantidad de cuotas: ");
-					return Pago.crearCredito(monto, bancoCredito, cuotas);
+					return Pago.crearCredito(monto);
 				case 2:
-					String bancoDebito = vista.pedirTexto("Banco: ");
-					String cbu = vista.pedirTexto("CBU: ");
-					String titular = vista.pedirTexto("Titular de la cuenta: ");
-					return Pago.crearDebito(monto, bancoDebito, cbu, titular);
+					return Pago.crearDebito(monto);
 				case 3:
-					String plataforma = vista.pedirTexto("Plataforma: ");
-					String cvu = vista.pedirTexto("CVU: ");
-					String alias = vista.pedirTexto("Alias: ");
-					return Pago.crearBilleteraVirtual(monto, plataforma, cvu, alias);
+					return Pago.crearBilleteraVirtual(monto);
 				default:
 					vista.mostrarMensaje("Medio de pago inválido.");
 			}

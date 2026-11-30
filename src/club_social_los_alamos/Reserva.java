@@ -6,11 +6,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: Reserva
- *
  * Responsabilidades:
  * 1. Guarda los datos de una reserva de un recurso realizada por un socio.
  * 2. Genera el número único de reserva con una variable de clase.
@@ -33,7 +28,6 @@ import java.util.ArrayList;
  *	transiciones y si ocupa el recurso.
  * - Categoria: Reserva le pide aplicar el ajuste de la categoría del socio.
  * - Importe: Reserva redondea el pago inicial a centavos.
- * ============================================================================
  */
 public class Reserva {
 	// Variable de clase: un único contador compartido por todas las reservas del sistema.
@@ -191,19 +185,15 @@ public class Reserva {
 	}
 
 	public String describir() {
-		return String.format("Reserva #%d | Recurso: %s (%s) | Socio: %d - %s %s | Fecha de uso: %s %02d:00 (%d h) | "
+		return String.format("Reserva #%d | Creada: %s | Recurso: %s (%s) | Socio: %d - %s %s | Fecha de uso: %s %02d:00 (%d h) | "
 						+ "Total: $%.2f | Abonado: $%.2f | Saldo: $%.2f | Medios de pago: %s | Estado: %s",
-				numeroReserva, recurso.getCodigo(), recurso.describirTipo(), socio.getNumeroSocio(),
+				numeroReserva, fechaCreacion.toLocalDate(), recurso.getCodigo(), recurso.describirTipo(), socio.getNumeroSocio(),
 				socio.getNombre(), socio.getApellido(), fechaUso, horaInicio, duracionHoras,
 				importeTotal, importeAbonado, saldoPendiente, describirMediosPago(), estado.getDescripcion());
 	}
 
 	public int getNumeroReserva() {
 		return numeroReserva;
-	}
-
-	public LocalDateTime getFechaCreacion() {
-		return fechaCreacion;
 	}
 
 	public BigDecimal getSaldoPendiente() {

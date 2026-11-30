@@ -4,11 +4,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: DatosDePrueba
- *
  * Responsabilidades:
  * 1. Carga en el club un escenario de demostración: recursos, socios en
  *	distintas situaciones administrativas y reservas en distintos estados.
@@ -18,7 +13,6 @@ import java.time.LocalDate;
  * - Pago: DatosDePrueba crea los pagos iniciales con sus factory methods.
  * - Activo, Adherente, Vitalicio: DatosDePrueba los asigna como categoría
  *	de los socios.
- * ============================================================================
  */
 public class DatosDePrueba {
 	private DatosDePrueba() {
@@ -63,24 +57,14 @@ public class DatosDePrueba {
 		LocalDate manana = LocalDate.now().plusDays(1);
 		LocalDate pasadoManana = LocalDate.now().plusDays(2);
 
-		club.registrarReserva(1001, "Q1", manana, 20, 3,
-				Pago.crearCredito(club.calcularPagoInicial(1001, "Q1", 3), "Banco Nación", 3));
-
-		club.registrarReserva(1002, "S1", manana, 18, 4,
-				Pago.crearDebito(club.calcularPagoInicial(1002, "S1", 4), "Banco Galicia",
-						"0070000000000000000001", "Carlos Pérez"));
-
+		club.registrarReserva(1001, "Q1", manana, 20, 3, Pago.crearCredito(club.calcularPagoInicial(1001, "Q1", 3)));
+		club.registrarReserva(1002, "S1", manana, 18, 4, Pago.crearDebito(club.calcularPagoInicial(1002, "S1", 4)));
 		Reserva cancelada = club.registrarReserva(1003, "C1", manana, 19, 1,
-				Pago.crearBilleteraVirtual(club.calcularPagoInicial(1003, "C1", 1), "Ualá",
-						"0000003100000000000002", "lucia.uala"));
+				Pago.crearBilleteraVirtual(club.calcularPagoInicial(1003, "C1", 1)));
 		club.cancelarReserva(cancelada.getNumeroReserva());
 
-		club.registrarReserva(1001, "P1", pasadoManana, 12, 3,
-				Pago.crearDebito(club.calcularPagoInicial(1001, "P1", 3), "Banco Santander",
-						"0720000000000000000002", "Ana Gómez"));
-		club.registrarReserva(1003, "E1", pasadoManana, 15, 2,
-				Pago.crearCredito(club.calcularPagoInicial(1003, "E1", 2), "Banco Macro", 1));
-		club.registrarReserva(1002, "C1", pasadoManana, 21, 2,
-				Pago.crearCredito(club.calcularPagoInicial(1002, "C1", 2), "Banco Nación", 6));
+		club.registrarReserva(1001, "P1", pasadoManana, 12, 3, Pago.crearDebito(club.calcularPagoInicial(1001, "P1", 3)));
+		club.registrarReserva(1003, "E1", pasadoManana, 15, 2, Pago.crearCredito(club.calcularPagoInicial(1003, "E1", 2)));
+		club.registrarReserva(1002, "C1", pasadoManana, 21, 2, Pago.crearCredito(club.calcularPagoInicial(1002, "C1", 2)));
 	}
 }

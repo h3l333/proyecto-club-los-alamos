@@ -7,11 +7,6 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: ConsoleView
- *
  * Responsabilidades:
  * 1. Muestra el menú y los mensajes por consola.
  * 2. Pide datos al usuario y vuelve a pedirlos mientras el formato sea
@@ -23,7 +18,6 @@ import java.util.Scanner;
  * - Reserva: ConsoleView muestra su descripción.
  * - Socio: ConsoleView muestra su descripción.
  * - Recurso: ConsoleView muestra su descripción.
- * ============================================================================
  */
 public class ConsoleView {
 	private final Scanner entrada;
@@ -74,7 +68,7 @@ public class ConsoleView {
 	}
 
 	public int mostrarMenuMedioPago() {
-		System.out.println("Medio de pago: 1) Tarjeta de crédito  2) Débito directo  3) Billetera virtual");
+		System.out.println("Medio de pago: 1) Tarjeta de crédito  2) Tarjeta de débito  3) Billetera virtual");
 		return pedirEntero("Ingrese el medio de pago: ");
 	}
 
