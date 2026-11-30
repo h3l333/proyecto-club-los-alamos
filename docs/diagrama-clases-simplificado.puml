@@ -1,0 +1,238 @@
+@startuml diagrama-clases-simplificado
+title Diagrama de clases simplificado - Club Social Los Álamos
+
+skinparam classAttributeIconSize 0
+hide empty members
+
+package Controlador {
+	class ClubController {
+		+ iniciar(): void
+		- registrarReserva(): void
+		- confirmarReserva(): void
+	}
+}
+
+package Vista {
+	class ConsoleView {
+		- entrada: Scanner
+		+ mostrarMenuPrincipal(): int
+		+ mostrarReservas(reservas: ArrayList<Reserva>, titulo: String): void
+		+ mostrarCorreoConfirmacion(reserva: Reserva): void
+	}
+}
+
+package Modelo {
+	class Club {
+		+ registrarSocio(numeroSocio: int, nombre: String, apellido: String, documento: String, telefono: String, correo: String, categoria: Categoria): void
+		+ registrarReserva(numeroSocio: int, codigoRecurso: String, fechaUso: LocalDate, horaInicio: int, duracionHoras: int, pagoInicial: Pago): Reserva
+		+ confirmarReserva(numeroReserva: int, pagoSaldo: Pago): void
+	}
+
+	abstract class Recurso {
+		- codigo: String
+		- descripcion: String
+		- capacidadMaxima: int
+		- precioBaseHora: BigDecimal
+		- habilitado: boolean
+		+ estaDisponible(fecha: LocalDate, horaInicio: int, horas: int): boolean
+		+ agregarReserva(reserva: Reserva): void
+		+ {abstract} describirTipo(): String
+	}
+
+	class Quincho {
+		- esCerrado: boolean
+		- tieneFreezer: boolean
+		- cantidadMesas: int
+		+ describirTipo(): String
+	}
+
+	class Salon {
+		- tieneAireAcondicionado: boolean
+		- poseeEscenario: boolean
+		+ describirTipo(): String
+	}
+
+	class Cancha {
+		- tipoDeporte: String
+		- tieneIluminacion: boolean
+		+ describirTipo(): String
+	}
+
+	class Parrilla {
+		- capacidadKgCarne: double
+		+ describirTipo(): String
+	}
+
+	class EspacioRecreacion {
+		- tipoEspacio: String
+		+ describirTipo(): String
+	}
+
+	class Socio {
+		- numeroSocio: int
+		- nombre: String
+		- apellido: String
+		- documento: String
+		- telefono: String
+		- correoElectronico: String
+		- fechaIngreso: LocalDate
+		+ puedeReservar(): boolean
+		+ describirSituacion(): String
+		+ getCategoria(): Categoria
+	}
+
+	abstract class SituacionAdministrativa {
+		- descripcion: String
+		+ {abstract} puedeReservar(): boolean
+		+ getDescripcion(): String
+	}
+
+	class Habilitado <<singleton>> {
+		+ puedeReservar(): boolean
+	}
+
+	class Suspendido <<singleton>> {
+		+ puedeReservar(): boolean
+	}
+
+	class Moroso <<singleton>> {
+		+ puedeReservar(): boolean
+	}
+
+	class DadoDeBaja <<singleton>> {
+		+ puedeReservar(): boolean
+	}
+
+	abstract class Categoria {
+		- descripcion: String
+		- porcentajeAjuste: BigDecimal
+		+ setPorcentajeAjuste(p: BigDecimal): void
+		+ aplicarAjuste(importe: BigDecimal): BigDecimal
+		# validarAjuste(p: BigDecimal): void
+	}
+
+	class Activo <<singleton>>
+
+	class Adherente <<singleton>> {
+		# validarAjuste(p: BigDecimal): void
+	}
+
+	class Vitalicio <<singleton>> {
+		# validarAjuste(p: BigDecimal): void
+	}
+
+	class Reserva {
+		- {static} proximoNumero: int
+		- {static} PORCENTAJE_PAGO_INICIAL: BigDecimal
+		- numeroReserva: int
+		- fechaCreacion: LocalDateTime
+		- fechaUso: LocalDate
+		- horaInicio: int
+		- duracionHoras: int
+		- importeTotal: BigDecimal
+		- importeAbonado: BigDecimal
+		- saldoPendiente: BigDecimal
+		+ confirmar(pagoSaldo: Pago): void
+		+ cancelar(): void
+		+ ocupaFranja(fecha: LocalDate, hora: int, horas: int): boolean
+	}
+
+	abstract class EstadoReserva {
+		- descripcion: String
+		+ confirmar(): EstadoReserva
+		+ cancelar(): EstadoReserva
+		+ finalizar(): EstadoReserva
+	}
+
+	class PagoParcial <<singleton>> {
+		+ confirmar(): EstadoReserva
+		+ cancelar(): EstadoReserva
+	}
+
+	class Confirmada <<singleton>> {
+		+ cancelar(): EstadoReserva
+		+ finalizar(): EstadoReserva
+	}
+
+	class Cancelada <<singleton>> {
+	}
+
+	class Finalizada <<singleton>> {
+	}
+
+	abstract class Pago {
+		- monto: BigDecimal
+		+ {static} crearCredito(monto: BigDecimal): Pago
+		+ {abstract} getMedioPago(): String
+		+ getMonto(): BigDecimal
+	}
+
+	class PagoCredito {
+		+ getMedioPago(): String
+	}
+
+	class PagoDebito {
+		+ getMedioPago(): String
+	}
+
+	class PagoBilleteraVirtual {
+		+ getMedioPago(): String
+	}
+
+	class Importe {
+		- {static} ESCALA: int
+		- {static} REDONDEO: RoundingMode
+		+ {static} redondear(importe: BigDecimal): BigDecimal
+	}
+}
+
+' MVC
+ClubController --> "1" Club : modelo
+ClubController --> "1" ConsoleView : vista
+
+' Colecciones del club
+Club "1" o-- "*" Recurso : recursos
+Club "1" o-- "*" Socio : socios
+Club "1" o-- "*" Reserva : reservas
+
+' Reserva y sus partes
+Reserva "*" --> "1" Socio : socio
+Recurso "1" <--> "*" Reserva : recurso/reservas
+Reserva "1" *-- "1..*" Pago : pagos
+Reserva "*" --> "1" EstadoReserva : estado
+
+' Socio
+Socio "*" --> "1" SituacionAdministrativa : situacionAdministrativa
+Socio "*" --> "1" Categoria : categoria
+
+' Herencias
+Recurso <|-- Quincho
+Recurso <|-- Salon
+Recurso <|-- Cancha
+Recurso <|-- Parrilla
+Recurso <|-- EspacioRecreacion
+
+SituacionAdministrativa <|-- Habilitado
+SituacionAdministrativa <|-- Suspendido
+SituacionAdministrativa <|-- Moroso
+SituacionAdministrativa <|-- DadoDeBaja
+
+Categoria <|-- Activo
+Categoria <|-- Adherente
+Categoria <|-- Vitalicio
+
+EstadoReserva <|-- PagoParcial
+EstadoReserva <|-- Confirmada
+EstadoReserva <|-- Cancelada
+EstadoReserva <|-- Finalizada
+
+Pago <|-- PagoCredito
+Pago <|-- PagoDebito
+Pago <|-- PagoBilleteraVirtual
+
+' Dependencias
+Categoria ..> Importe
+Reserva ..> Importe
+Recurso ..> Importe
+
+@enduml

@@ -1,0 +1,48 @@
+@startuml diagrama-casos-uso
+title Diagrama de casos de uso - Club Social Los Álamos
+
+left to right direction
+
+actor Administrativo
+
+rectangle "Sistema de reservas Club Los Álamos" {
+	usecase "Registrar socio" as RegistrarSocio
+	usecase "Registrar recurso" as RegistrarRecurso
+	usecase "Administrar categorías" as AdministrarCategorias
+	usecase "Configurar descuento o recargo" as ConfigurarAjuste
+	usecase "Verificar situación administrativa" as VerificarSituacion
+	usecase "Registrar reserva" as RegistrarReserva
+	usecase "Verificar disponibilidad del recurso" as VerificarDisponibilidad
+	usecase "Calcular importe" as CalcularImporte
+	usecase "Registrar pago" as RegistrarPago
+	usecase "Enviar email de confirmación" as EnviarEmail
+	usecase "Confirmar reserva" as ConfirmarReserva
+	usecase "Cancelar reserva" as CancelarReserva
+	usecase "Finalizar reserva" as FinalizarReserva
+	usecase "Consultar reservas por socio" as ConsultarPorSocio
+	usecase "Consultar reservas por recurso y fecha" as ConsultarPorRecursoYFecha
+	usecase "Generar informe de reservas del día" as GenerarInforme
+}
+
+Administrativo --> RegistrarSocio
+Administrativo --> RegistrarRecurso
+Administrativo --> AdministrarCategorias
+Administrativo --> VerificarSituacion
+Administrativo --> RegistrarReserva
+Administrativo --> ConfirmarReserva
+Administrativo --> CancelarReserva
+Administrativo --> FinalizarReserva
+Administrativo --> ConsultarPorSocio
+Administrativo --> ConsultarPorRecursoYFecha
+Administrativo --> GenerarInforme
+
+ConfigurarAjuste .> AdministrarCategorias : <<extend>>
+
+RegistrarReserva .> VerificarSituacion : <<include>>
+RegistrarReserva .> VerificarDisponibilidad : <<include>>
+RegistrarReserva .> CalcularImporte : <<include>>
+RegistrarReserva .> RegistrarPago : <<include>>
+RegistrarReserva .> EnviarEmail : <<include>>
+ConfirmarReserva .> RegistrarPago : <<include>>
+
+@enduml
