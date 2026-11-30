@@ -1,0 +1,24 @@
+@startuml diagrama-estado-situacion-administrativa
+title Diagrama de estados - Situación administrativa del socio
+
+hide empty description
+
+state Habilitado : puede reservar
+state Suspendido : no puede reservar
+state Moroso : no puede reservar
+state "Dado de baja" as DadoDeBaja : no puede reservar
+
+[*] --> Habilitado : registrarSocio()
+
+Habilitado --> Suspendido : suspender()
+Suspendido --> Habilitado : habilitar()
+Suspendido --> Moroso : marcarMoroso()
+Moroso --> Habilitado : habilitar()
+
+Habilitado --> DadoDeBaja : darDeBaja()
+Suspendido --> DadoDeBaja : darDeBaja()
+Moroso --> DadoDeBaja : darDeBaja()
+
+DadoDeBaja --> [*]
+
+@enduml

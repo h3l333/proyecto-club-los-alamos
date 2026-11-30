@@ -1,0 +1,21 @@
+@startuml diagrama-estado-reserva
+title Diagrama de estados - Reserva
+
+hide empty description
+
+state "Pago parcial" as PagoParcial : ocupa el recurso
+state Confirmada : ocupa el recurso
+state Cancelada : libera el recurso
+state "Finalizada/Utilizada" as Finalizada : libera el recurso
+
+[*] --> PagoParcial : registrarReserva(pagoInicial)\n[pago = 50% del total]
+
+PagoParcial --> Confirmada : confirmar(pagoSaldo)\n[pago = saldo pendiente]
+PagoParcial --> Cancelada : cancelar()
+Confirmada --> Cancelada : cancelar()
+Confirmada --> Finalizada : finalizar()\n[llegó la fecha y hora de uso]
+
+Cancelada --> [*]
+Finalizada --> [*]
+
+@enduml

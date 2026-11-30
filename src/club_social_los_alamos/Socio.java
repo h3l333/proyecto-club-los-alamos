@@ -27,7 +27,7 @@ public class Socio {
 	private final String correoElectronico;
 	private final LocalDate fechaIngreso;
 	private SituacionAdministrativa situacionAdministrativa;
-	private final Categoria categoria;
+	private Categoria categoria;
 
 	public Socio(int numeroSocio, String nombre, String apellido, String documento, String telefono,
 			String correoElectronico, LocalDate fechaIngreso, SituacionAdministrativa situacionAdministrativa,
