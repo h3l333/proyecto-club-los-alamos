@@ -1,11 +1,6 @@
 package club_social_los_alamos;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: Cancelada
- *
  * Responsabilidades:
  * 1. Provee acceso a la instancia única en el sistema de la clase Cancelada.
  * 2. No admite transiciones: usa el comportamiento por defecto
@@ -14,7 +9,6 @@ package club_social_los_alamos;
  *
  * Colaboradores:
  * - EstadoReserva: Cancelada hereda de EstadoReserva.
- * ============================================================================
  */
 public class Cancelada extends EstadoReserva {
 	private static final Cancelada INSTANCIA = new Cancelada();

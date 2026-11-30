@@ -3,11 +3,6 @@ package club_social_los_alamos;
 import java.math.BigDecimal;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: Adherente
- *
  * Responsabilidades:
  * 1. Provee acceso a la instancia única en el sistema de la clase Adherente,
  *	categoría de socio que tiene un recargo en las reservas.
@@ -15,7 +10,6 @@ import java.math.BigDecimal;
  *
  * Colaboradores:
  * - Categoria: Adherente hereda de Categoria.
- * ============================================================================
  */
 public class Adherente extends Categoria {
 	private static final Adherente INSTANCIA = new Adherente();

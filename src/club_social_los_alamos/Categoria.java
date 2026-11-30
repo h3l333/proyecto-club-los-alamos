@@ -3,11 +3,6 @@ package club_social_los_alamos;
 import java.math.BigDecimal;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: Categoria
- *
  * Responsabilidades:
  * 1. Guarda la descripción de una categoría de socio y su porcentaje de
  *	ajuste (negativo = descuento, positivo = recargo).
@@ -22,7 +17,6 @@ import java.math.BigDecimal;
  * - Reserva: Reserva la consulta para calcular el importe final.
  * - Club: Club modifica su porcentaje de ajuste.
  * - Importe: Categoria redondea el importe ajustado a centavos.
- * ============================================================================
  */
 public abstract class Categoria {
 	private final String descripcion;

@@ -1,11 +1,6 @@
 package club_social_los_alamos;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: EstadoReserva
- *
  * Responsabilidades:
  * 1. Guarda la descripción de un estado de una reserva.
  * 2. Define las transiciones entre estados (confirmar, cancelar, finalizar).
@@ -15,7 +10,6 @@ package club_social_los_alamos;
  *
  * Colaboradores:
  * - Reserva: Reserva le delega las transiciones de estado.
- * ============================================================================
  */
 public abstract class EstadoReserva {
 	private final String descripcion;

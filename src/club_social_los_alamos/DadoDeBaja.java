@@ -1,11 +1,6 @@
 package club_social_los_alamos;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: DadoDeBaja
- *
  * Responsabilidades:
  * 1. Provee acceso a la instancia única en el sistema de la clase DadoDeBaja
  *	e indica si un socio dado de baja puede reservar.
@@ -13,7 +8,6 @@ package club_social_los_alamos;
  *
  * Colaboradores:
  * - SituacionAdministrativa: DadoDeBaja hereda de SituacionAdministrativa.
- * ============================================================================
  */
 public class DadoDeBaja extends SituacionAdministrativa {
 	private static final DadoDeBaja INSTANCIA = new DadoDeBaja();

@@ -5,11 +5,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: Recurso
- *
  * Responsabilidades:
  * 1. Guarda los datos comunes de un recurso alquilable del club y los valida
  *	al crearse.
@@ -23,7 +18,6 @@ import java.util.ArrayList;
  * - Reserva: Recurso guarda sus reservas y les pregunta si ocupan una
  *	franja horaria.
  * - Importe: Recurso redondea su precio a centavos al describirse.
- * ============================================================================
  */
 public abstract class Recurso {
 	private final String codigo;

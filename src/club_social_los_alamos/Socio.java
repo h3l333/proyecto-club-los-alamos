@@ -3,11 +3,6 @@ package club_social_los_alamos;
 import java.time.LocalDate;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: Socio
- *
  * Responsabilidades:
  * 1. Guarda los datos personales y administrativos de un socio del club y
  *	los valida al crearse.
@@ -22,7 +17,6 @@ import java.time.LocalDate;
  * - SituacionAdministrativa: Socio le consulta si puede reservar y le delega las
  *	transiciones de situación administrativa.
  * - Categoria: Socio la conoce como su categoría.
- * ============================================================================
  */
 public class Socio {
 	private final int numeroSocio;

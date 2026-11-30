@@ -1,18 +1,12 @@
 package club_social_los_alamos;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: PagoParcial
- *
  * Responsabilidades:
  * 1. Provee acceso a la instancia única en el sistema de la clase PagoParcial.
  * 2. Permite pasar a Confirmada o Cancelada.
  *
  * Colaboradores:
  * - EstadoReserva: PagoParcial hereda de EstadoReserva.
- * ============================================================================
  */
 public class PagoParcial extends EstadoReserva {
 	private static final PagoParcial INSTANCIA = new PagoParcial();

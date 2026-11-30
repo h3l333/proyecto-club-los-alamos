@@ -1,11 +1,6 @@
 package club_social_los_alamos;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: SituacionAdministrativa
- *
  * Responsabilidades:
  * 1. Guarda la descripción de una situación administrativa de un socio.
  * 2. Declara si la situación administrativa permite reservar, dejando su
@@ -17,7 +12,6 @@ package club_social_los_alamos;
  *
  * Colaboradores:
  * - Socio: Socio la consulta para saber si puede reservar.
- * ============================================================================
  */
 public abstract class SituacionAdministrativa {
 	private final String descripcion;

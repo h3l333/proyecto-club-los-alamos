@@ -1,11 +1,6 @@
 package club_social_los_alamos;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: Habilitado
- *
  * Responsabilidades:
  * 1. Provee acceso a la instancia única en el sistema de la clase Habilitado
  *	e indica si un socio habilitado puede reservar.
@@ -13,7 +8,6 @@ package club_social_los_alamos;
  *
  * Colaboradores:
  * - SituacionAdministrativa: Habilitado hereda de SituacionAdministrativa.
- * ============================================================================
  */
 public class Habilitado extends SituacionAdministrativa {
 	private static final Habilitado INSTANCIA = new Habilitado();

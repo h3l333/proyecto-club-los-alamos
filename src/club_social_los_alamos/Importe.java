@@ -4,18 +4,12 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: Importe
- *
  * Responsabilidades:
  * 1. Clase utilitaria: redondea los importes a centavos con una única regla
  *	para todo el sistema. No se instancia.
  *
  * Colaboradores:
  * - Ninguno.
- * ============================================================================
  */
 public class Importe {
 	private static final int ESCALA = 2;

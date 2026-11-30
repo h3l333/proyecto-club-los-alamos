@@ -6,11 +6,6 @@ import java.util.ArrayList;
 import java.util.Hashtable;
 
 /**
- * ============================================================================
- * CARTA CRC
- * ============================================================================
- * Nombre de la clase: Club
- *
  * Responsabilidades:
  * 1. Guarda y manipula las colecciones de recursos, socios y reservas para su
  *	consulta y gestión, registrándolos y buscándolos por su identificador.
@@ -42,7 +37,6 @@ import java.util.Hashtable;
  * - Habilitado: Club la asigna como situación inicial de cada socio nuevo.
  * - Quincho, Salon, Cancha, Parrilla, EspacioRecreacion: Club los crea a
  *	partir de los datos recibidos del controlador.
- * ============================================================================
  */
 public class Club {
 	private final Hashtable<String, Recurso> recursos;
