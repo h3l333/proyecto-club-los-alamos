@@ -1,4 +1,4 @@
-@startuml
+@startuml diagrama-estado-reserva
 title Diagrama de estados - Reserva
 
 hide empty description
