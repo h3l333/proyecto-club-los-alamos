@@ -1,4 +1,4 @@
-@startuml diagrama-estado-reserva
+@startuml
 title Diagrama de estados - Reserva
 
 hide empty description
@@ -14,8 +14,5 @@ PagoParcial --> Confirmada : confirmar(pagoSaldo)\n[pago = saldo pendiente]
 PagoParcial --> Cancelada : cancelar()
 Confirmada --> Cancelada : cancelar()
 Confirmada --> Finalizada : finalizar()\n[llegó la fecha y hora de uso]
-
-Cancelada --> [*]
-Finalizada --> [*]
 
 @enduml

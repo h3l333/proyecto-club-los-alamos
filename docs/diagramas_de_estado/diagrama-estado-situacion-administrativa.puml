@@ -19,6 +19,4 @@ Habilitado --> DadoDeBaja : darDeBaja()
 Suspendido --> DadoDeBaja : darDeBaja()
 Moroso --> DadoDeBaja : darDeBaja()
 
-DadoDeBaja --> [*]
-
 @enduml
