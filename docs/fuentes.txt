@@ -1,0 +1,66 @@
+FUENTES PARA EL PROYECTO
+Proyecto: Club Social Los Alamos
+
+============================================================
+1. DOCUMENTACION OFICIAL
+============================================================
+1. Oracle. Java SE API - BigDecimal.
+    https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html
+    Uso: montos y porcentajes de categorias.
+
+2. Oracle. Java SE API - Hashtable.
+    https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Hashtable.html
+    Uso: registro de recursos, socios y reservas por identificador en Club.
+
+============================================================
+2. SITIOS WEB Y ARTICULOS
+============================================================
+1. Refactoring.Guru. State.
+    https://refactoring.guru/design-patterns/state
+    Uso: transiciones entre estados del socio y de la reserva.
+
+============================================================
+3. MATERIAL DE LA CATEDRA
+============================================================
+1. Programacion IV. Universidad de Moron. Ejemplo de resolucion TP 7.11 (material de clase, no publicado).
+    Uso: estructura MVC por consola.
+
+2. Programacion IV. Universidad de Moron. Manual de Programacion IV - POO en Java.
+    Cap. 1 (1.5 Casos de Uso, 1.6 Tarjetas CRC)
+    Uso: bloques "Responsabilidades/Colaboradores" del Javadoc de cada clase.
+
+3. Idem, Cap. 2 (2.4 Encapsulamiento).
+    Uso: atributos privados y acceso solo por mensajes en todas las clases.
+
+4. Idem, Cap. 3 (3.2 Clase Administradora, 3.3 main vs. Administradora, 3.4 Colecciones).
+    Uso: Club como administradora; Main solo crea objetos y arranca.
+
+5. Idem, Cap. 4 (4.2 Delegacion, 4.3 Relaciones 1 a N, 4.4 Clases intangibles).
+    Uso: Club delega en Socio y Reserva; Recurso con su lista de reservas;
+        Reserva y Pago como clases intangibles.
+
+6. Idem, Cap. 5 (5.5 Polimorfismo, 5.6 Clases y metodos abstractos).
+    Uso: jerarquias abstractas Recurso, Pago, Categoria, SituacionAdministrativa
+        y EstadoReserva.
+
+7. Idem, Cap. 6 (6.3 Instanciacion temprana vs. tardia, 6.4 Singleton).
+    Uso: categorias y estados como singletons con instanciacion temprana.
+
+8. Idem, Cap. 7 (7.2 Hashtable, 7.3 ArrayList vs. Hashtable, 7.4 Indices multiples).
+    Uso: doble almacenamiento de reservas en Club (Hashtable + ArrayList).
+
+9. Programacion IV. Universidad de Moron. Clase 12: Profundizacion y Ejercitacion
+    Integradora (static y Hashtable).
+    Uso: Singleton con varios hilos (getInstancia con instanciacion temprana) y mantener
+        sincronizadas varias estructuras al agregar o eliminar reservas.
+
+10. Programacion IV. Universidad de Moron. Clase 13: Manejo de Excepciones.
+    Uso: IllegalArgumentException/IllegalStateException en el modelo y su captura
+        en ClubController.
+
+============================================================
+4. HERRAMIENTAS
+============================================================
+1. PlantUML.
+    https://plantuml.com/
+    Uso: diagramas de clases y de estado (docs/diagramas_puml).
